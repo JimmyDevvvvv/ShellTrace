@@ -1,0 +1,28 @@
+{
+  "_comment": "Built-in ShellTrace handler pack. Declarative handlers for common string, char and bookkeeping APIs. Contributors can drop more *.json files in this folder; see engine/winenv/handler_packs.py for the schema. Every handler here is generated, not hand-written, and is marked synth=True in the trace.",
+  "handlers": [
+    {"name": "lstrcmpA", "dll": "kernel32.dll", "spec": "a:s1 a:s2", "category": "string",
+     "detail": "compares {0} and {1}", "returns": {"op": "zero"}},
+    {"name": "lstrcmpiA", "dll": "kernel32.dll", "spec": "a:s1 a:s2", "category": "string",
+     "detail": "compares {0} and {1} (case-insensitive)", "returns": {"op": "zero"}},
+    {"name": "lstrcmpW", "dll": "kernel32.dll", "spec": "w:s1 w:s2", "category": "string",
+     "detail": "compares {0} and {1}", "returns": {"op": "zero"}},
+    {"name": "CharUpperA", "dll": "user32.dll", "spec": "a:psz", "category": "string", "returns": {"op": "arg", "arg": 0}},
+    {"name": "CharLowerA", "dll": "user32.dll", "spec": "a:psz", "category": "string", "returns": {"op": "arg", "arg": 0}},
+    {"name": "StrStrA", "dll": "shlwapi.dll", "spec": "a:psz a:sub", "category": "string",
+     "detail": "searches {0} for {1}", "returns": {"op": "arg", "arg": 0}},
+    {"name": "StrStrIA", "dll": "shlwapi.dll", "spec": "a:psz a:sub", "category": "string", "returns": {"op": "arg", "arg": 0}},
+    {"name": "PathFindFileNameA", "dll": "shlwapi.dll", "spec": "a:path", "category": "file", "returns": {"op": "arg", "arg": 0}},
+    {"name": "PathFindExtensionA", "dll": "shlwapi.dll", "spec": "a:path", "category": "file", "returns": {"op": "arg", "arg": 0}},
+    {"name": "GetTickCount64", "dll": "kernel32.dll", "spec": "", "category": "discovery", "returns": {"op": "const", "value": 123456}},
+    {"name": "GetCurrentProcessorNumber", "dll": "kernel32.dll", "spec": "", "category": "discovery", "returns": {"op": "zero"}},
+    {"name": "IsProcessorFeaturePresent", "dll": "kernel32.dll", "spec": "x:feature", "category": "discovery", "returns": {"op": "one"}},
+    {"name": "FlsAlloc", "dll": "kernel32.dll", "spec": "p:cb", "category": "misc", "returns": {"op": "const", "value": 1}},
+    {"name": "FlsSetValue", "dll": "kernel32.dll", "spec": "x:idx p:val", "category": "misc", "returns": {"op": "one"}},
+    {"name": "FlsGetValue", "dll": "kernel32.dll", "spec": "x:idx", "category": "misc", "returns": {"op": "zero"}},
+    {"name": "EncodePointer", "dll": "kernel32.dll", "spec": "p:ptr", "category": "misc", "returns": {"op": "arg", "arg": 0}},
+    {"name": "DecodePointer", "dll": "kernel32.dll", "spec": "p:ptr", "category": "misc", "returns": {"op": "arg", "arg": 0}},
+    {"name": "SetLastError", "dll": "kernel32.dll", "spec": "x:code", "category": "misc", "returns": {"op": "zero"}},
+    {"name": "BaseThreadInitThunk", "dll": "kernel32.dll", "spec": "x:a p:b p:c", "category": "misc", "returns": {"op": "zero"}}
+  ]
+}

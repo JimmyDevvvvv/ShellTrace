@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShellTrace: shellcode emulator and timeline debugger</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div>
+      <h1 class="title">SHELLTRACE</h1>
+      <div class="subtitle" id="subtitle">loading trace…</div>
+    </div>
+    <div class="controls">
+      <span class="score-pill" id="scorePill" title="Risk score (see the Report tab)"></span>
+      <span class="status-pill"><span class="status-dot" id="statusDot"></span><span id="statusText">LOADING</span></span>
+      <button class="btn btn-step" id="btnBack" title="Step back (←)">◀ BACK</button>
+      <button class="btn btn-step" id="btnStep" title="Step one instruction (→)">STEP ▶</button>
+      <button class="btn btn-run" id="btnRun" title="Run / pause (space); stops at breakpoints">RUN</button>
+      <select class="btn sel" id="speed" aria-label="Run speed">
+        <option value="400">1x</option>
+        <option value="60" selected>fast</option>
+        <option value="turbo">turbo</option>
+      </select>
+      <button class="btn btn-replay" id="btnRevBp" title="Run backwards to the previous breakpoint hit (Shift+F9)">◀ BP</button>
+      <button class="btn btn-replay" id="btnFwdBp" title="Jump to the next breakpoint hit (F9)">BP ▶</button>
+      <button class="btn btn-replay" id="btnPrevApi" title="Previous API call">◀ API</button>
+      <button class="btn btn-replay" id="btnNextApi" title="Next API call">API ▶</button>
+      <button class="btn btn-replay" id="btnNextEvent" title="Next notable event">EVENT ▶</button>
+      <button class="btn btn-replay" id="btnReset" title="Back to the first step">RESET</button>
+      <button class="btn btn-replay" id="btnEnd" title="Jump to the last step">END</button>
+    </div>
+  </div>
+
+  <div class="panel" id="scrubPanel">
+    <div class="scrub-row">
+      <span class="progress-label" id="progressLabel">step 0 / 0</span>
+      <input type="range" id="scrub" min="0" max="0" value="0" aria-label="Timeline position">
+      <span class="progress-label" id="addrLabel">—</span>
+    </div>
+    <canvas id="strip" class="strip" height="34" title="Timeline: API calls (orange), environment checks (blue), exceptions (red), stages (green), low-confidence stretches (yellow band). Click to jump."></canvas>
+    <div class="strip-legend"><span class="lg lg-api">API</span><span class="lg lg-chk">check</span><span class="lg lg-exc">exception</span><span class="lg lg-stage">new stage</span><span class="lg lg-bp">breakpoint hit</span><span class="lg lg-low">low confidence</span><span class="lg lg-mark">bookmark</span></div>
+    <div class="stop-banner" id="stopBanner"></div>
+    <div class="fork-banner" id="forkBanner"></div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-tab="debugger">Debugger</button>
+    <button class="tab" data-tab="graph">Detection graph</button>
+    <button class="tab" data-tab="paths">Paths</button>
+    <button class="tab" data-tab="report">Report</button>
+    <button class="tab" data-tab="diff">Diff</button>
+    <button class="tab" data-tab="library">Library</button>
+    <button class="tab" data-tab="sessions">Sessions</button>
+    <span class="mode-pill" id="modePill"></span>
+  </div>
+
+  <!-- ===================================================== DEBUGGER -->
+  <section class="tabpane active" id="pane-debugger">
+    <div class="grid">
+      <div class="panel col-left">
+        <h2 class="panel-header">Registers</h2>
+        <div class="reg-grid" id="regGrid"></div>
+        <div class="divider"></div>
+        <h2 class="panel-header">This step <span class="hint" id="confBadge"></span></h2>
+        <div class="cur-text" id="curText"></div>
+        <div class="note-line" id="noteLine"></div>
+        <div id="curDetail"></div>
+        <div id="checkInfo"></div>
+        <div class="row-actions">
+          <button class="mini" id="btnBpHere" title="Breakpoint on this address">+ breakpoint here</button>
+          <button class="mini" id="btnMark" title="Bookmark this step with a note">+ bookmark</button>
+        </div>
+        <div class="divider"></div>
+        <h2 class="panel-header">Trust ledger <span class="hint">how much of this run is real emulation</span></h2>
+        <div id="trustLedger"></div>
+      </div>
+
+      <div class="panel col-mid">
+        <h2 class="panel-header">Execution trace <span class="hint">(last 200 steps up to the cursor; purple rows have a ghost path; click a row to jump)</span></h2>
+        <div class="trace-list" id="traceList"></div>
+      </div>
+
+      <div class="panel col-right">
+        <h2 class="panel-header">Stack</h2>
+        <div id="stackList" class="stack-list"></div>
+        <div class="divider"></div>
+        <h2 class="panel-header">Context <span class="hint">graph node at the cursor</span></h2>
+        <div id="syncGraphMini" class="sync-mini"></div>
+        <div class="divider"></div>
+        <h2 class="panel-header">Memory writes</h2>
+        <div class="mem-list" id="memList"></div>
+        <div class="divider"></div>
+        <h2 class="panel-header">Comments <span class="hint" id="commentHint"></span></h2>
+        <div id="commentsPanel"></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="panel col-half">
+        <h2 class="panel-header">Hex view <span class="hint" id="hexMode"></span></h2>
+        <div class="hex-controls">
+          <input id="hexAddr" class="inp" placeholder="address, e.g. 0x00A00015" spellcheck="false">
+          <select id="hexLen" class="inp"><option>128</option><option selected>256</option><option>512</option><option>1024</option></select>
+          <button class="mini" id="hexGo">show</button>
+          <button class="mini" id="hexFollow" title="Follow the last memory write">follow writes</button>
+          <span class="hint" id="hexRegion"></span>
+        </div>
+        <div class="hex" id="hexView"></div>
+      </div>
+      <div class="panel col-half">
+        <h2 class="panel-header">Breakpoints <span class="hint">(searched over the recorded run)</span></h2>
+        <div class="bp-form">
+          <select id="bpKind" class="inp">
+            <option value="addr">address</option>
+            <option value="api">API name</option>
+            <option value="reg">register value</option>
+            <option value="mem">memory access</option>
+            <option value="memw">memory write</option>
+            <option value="unresolved">first unresolved API</option>
+            <option value="event">event kind</option>
+            <option value="lowconf">low confidence</option>
+          </select>
+          <input id="bpA" class="inp" placeholder="0x00A00094" spellcheck="false">
+          <input id="bpB" class="inp" placeholder="" spellcheck="false">
+          <button class="mini" id="bpAdd">add</button>
+        </div>
+        <div class="hint" id="bpHelp"></div>
+        <div id="bpList" class="bp-list"></div>
+        <div class="divider"></div>
+        <h2 class="panel-header">Fork <span class="hint" id="forkHint"></span></h2>
+        <div id="forkPanel" class="fork-panel"></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="panel col-third">
+        <h2 class="panel-header">API calls <span class="hint" id="apiCount"></span></h2>
+        <div class="api-list" id="apiList"></div>
+      </div>
+      <div class="panel col-third">
+        <h2 class="panel-header">Events <span class="hint" id="evCount"></span></h2>
+        <div class="api-list" id="eventList"></div>
+      </div>
+      <div class="panel col-third">
+        <h2 class="panel-header">End state <span class="hint">(what the sample changed)</span></h2>
+        <div id="envPanel" class="env-panel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== GRAPH -->
+  <section class="tabpane" id="pane-graph">
+    <div class="panel">
+      <div class="graph-toolbar">
+        <div class="seg" id="graphMode">
+          <button class="segb active" data-g="story">Story</button>
+          <button class="segb" data-g="cfg">Control flow</button>
+        </div>
+        <label class="hint"><input type="checkbox" id="gGhosts" checked> ghost paths</label>
+        <label class="hint"><input type="checkbox" id="gCollapse" checked> collapse loops / functions</label>
+        <span class="hint">Heat: <span class="heat-key"></span> executed (darker = more often) · <span class="ghost-key"></span> ghost (seen, not run) · the blue outline follows the debugger cursor</span>
+      </div>
+      <div class="coverage" id="coverage" title="Sample bytes: executed / ghost-only / never reached"></div>
+      <div class="graph-wrap">
+        <div class="graph-canvas" id="graphCanvas"></div>
+        <div class="inspector" id="inspector"><div class="empty-hint">Click a node to inspect it. Double-click jumps the debugger to that step.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== PATHS -->
+  <section class="tabpane" id="pane-paths">
+    <div class="panel">
+      <h2 class="panel-header">Path explorer <span class="hint">every environment check forced the other way</span></h2>
+      <div id="exploreStats" class="explore-stats"></div>
+      <div id="pathsView"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== REPORT -->
+  <section class="tabpane" id="pane-report">
+    <div class="panel">
+      <div class="report-actions" id="reportActions"></div>
+      <div id="reportView" class="report"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== DIFF -->
+  <section class="tabpane" id="pane-diff">
+    <div class="panel">
+      <h2 class="panel-header">Behaviour diff</h2>
+      <div class="diff-controls" id="diffControls"></div>
+      <div id="diffView"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== LIBRARY -->
+  <section class="tabpane" id="pane-library">
+    <div class="panel">
+      <h2 class="panel-header">Sample library</h2>
+      <div class="lib-controls">
+        <input id="libQ" class="inp wide" placeholder="search: name, technique (T1622), API, IOC, string, tag" spellcheck="false">
+        <button class="mini" id="libSearch">search</button>
+        <button class="mini" id="libSimilar">similar to this run</button>
+        <button class="mini" id="libAdd">add this run</button>
+      </div>
+      <div id="libView"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================== SESSIONS -->
+  <section class="tabpane" id="pane-sessions">
+    <div class="grid">
+      <div class="panel col-half">
+        <h2 class="panel-header">Analyse a sample <span class="hint" id="runHint"></span></h2>
+        <div class="run-form" id="runForm">
+          <input type="file" id="upFile" class="inp">
+          <select id="upFmt" class="inp"><option>auto</option><option>raw</option><option>hex</option><option>base64</option><option>array</option><option>pe</option><option>pcap</option></select>
+          <select id="upOs" class="inp"><option>winxp</option><option>win7</option><option selected>win10</option><option>win11</option></select>
+          <select id="upPreset" class="inp"><option selected>workstation</option><option>sandbox</option><option>debugged</option></select>
+          <label class="hint"><input type="checkbox" id="upExplore" checked> path explorer</label>
+          <button class="mini" id="upGo">run</button>
+        </div>
+        <div class="hint">or paste hex / base64 / a byte array:</div>
+        <textarea id="upText" class="inp area" placeholder="fc e8 82 00 00 00 60 89 e5 …" spellcheck="false"></textarea>
+        <div class="divider"></div>
+        <h2 class="panel-header">Bundled samples</h2>
+        <div id="sampleList" class="chip-list"></div>
+        <div class="divider"></div>
+        <h2 class="panel-header">Open a trace file</h2>
+        <input type="file" id="openTrace" class="inp" accept=".json">
+      </div>
+      <div class="panel col-half">
+        <h2 class="panel-header">This session</h2>
+        <div id="sessionInfo"></div>
+        <div class="row-actions">
+          <button class="mini" id="saveSession">save session file</button>
+          <button class="mini" id="copyLink">copy permalink</button>
+        </div>
+        <div class="divider"></div>
+        <h2 class="panel-header">Bookmarks</h2>
+        <div id="markList"></div>
+        <div class="divider"></div>
+        <h2 class="panel-header">Recent runs on this server</h2>
+        <div id="sessionList"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<div class="toast" id="toast"></div>
+<div class="login-overlay" id="loginOverlay"><form class="login-box" id="loginBox">
+  <h2>ShellTrace</h2><div class="hint">sign in to continue</div>
+  <input id="loginUser" class="inp" placeholder="user" autocomplete="username">
+  <input id="loginPass" class="inp" type="password" placeholder="password" autocomplete="current-password">
+  <button class="mini" id="loginGo" type="submit">sign in</button>
+  <div class="login-err" id="loginErr"></div>
+</form></div>
+<span id="whoami" class="whoami"></span>
+<script src="app.js"></script>
+<script src="features.js"></script>
+<script src="team.js"></script>
+</body>
+</html>

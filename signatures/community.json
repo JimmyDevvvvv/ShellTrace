@@ -1,0 +1,219 @@
+{
+ "format": "shelltrace-ruleset",
+ "name": "community",
+ "version": "1.0.0",
+ "updated": "2026-12-11",
+ "maintainers": [
+  "shelltrace"
+ ],
+ "description": "Shared, versioned evasion/behaviour rules. vetted rules run by default; candidate rules run only with --candidates. Contribute with: python3 -m engine.ruleset add rule.json; vet with: python3 -m engine.ruleset vet <id>.",
+ "rules": [
+  {
+   "id": "SIG-0001",
+   "name": "Hides a thread from debuggers",
+   "attack": "T1622",
+   "tactic": "Defense Evasion",
+   "weight": 1.5,
+   "explanation": "NtSetInformationThread(ThreadHideFromDebugger) detaches the thread from any attached debugger",
+   "match": {
+    "any": [
+     {
+      "api": "^(Nt|Zw)SetInformationThread$",
+      "arg": "^\\S+ 17\\b|0x00000011"
+     }
+    ]
+   },
+   "status": "vetted",
+   "contributed_by": "core",
+   "added": "2026-11",
+   "votes": {
+    "up": 0,
+    "down": 0
+   }
+  },
+  {
+   "id": "SIG-0002",
+   "name": "Top-level exception filter as an anti-debug trick",
+   "attack": "T1622",
+   "tactic": "Defense Evasion",
+   "weight": 1,
+   "explanation": "the filter only runs when no debugger is attached, so code placed there is invisible under a debugger",
+   "match": {
+    "any": [
+     {
+      "api": "^SetUnhandledExceptionFilter$"
+     }
+    ]
+   },
+   "status": "vetted",
+   "contributed_by": "core",
+   "added": "2026-11",
+   "votes": {
+    "up": 0,
+    "down": 0
+   }
+  },
+  {
+   "id": "SIG-0003",
+   "name": "Probes for analysis-tool or VM drivers",
+   "attack": "T1497.001",
+   "tactic": "Defense Evasion",
+   "weight": 1.5,
+   "explanation": "opens \\\\.\\ device names used by debuggers (SoftICE) or VM guest drivers",
+   "match": {
+    "any": [
+     {
+      "api": "^CreateFile[AW]$",
+      "arg": "(?i)\\\\\\\\\\.\\\\(sice|ntice|siwvid|vboxguest|hgfs|vmci)"
+     }
+    ]
+   },
+   "status": "vetted",
+   "contributed_by": "core",
+   "added": "2026-11",
+   "votes": {
+    "up": 0,
+    "down": 0
+   }
+  },
+  {
+   "id": "SIG-0004",
+   "name": "Looks for analysis tools by window name",
+   "attack": "T1497.001",
+   "tactic": "Defense Evasion",
+   "weight": 1,
+   "explanation": "FindWindow with debugger/monitor window classes",
+   "match": {
+    "any": [
+     {
+      "api": "^FindWindow[AW]$",
+      "arg": "(?i)olly|x32dbg|x64dbg|ida|windbg|procmon|wireshark|immunity"
+     }
+    ]
+   },
+   "status": "vetted",
+   "contributed_by": "core",
+   "added": "2026-11",
+   "votes": {
+    "up": 0,
+    "down": 0
+   }
+  },
+  {
+   "id": "SIG-0005",
+   "name": "Decrypts data with SystemFunction032 (RC4)",
+   "attack": "T1140",
+   "tactic": "Defense Evasion",
+   "weight": 1.5,
+   "explanation": "undocumented advapi32 RC4 routine popular with loaders",
+   "match": {
+    "any": [
+     {
+      "api": "^SystemFunction032$"
+     }
+    ]
+   },
+   "status": "vetted",
+   "contributed_by": "core",
+   "added": "2026-11",
+   "votes": {
+    "up": 0,
+    "down": 0
+   }
+  },
+  {
+   "id": "SIG-0006",
+   "name": "Executable heap",
+   "attack": "T1620",
+   "tactic": "Defense Evasion",
+   "weight": 1,
+   "explanation": "HeapCreate with HEAP_CREATE_ENABLE_EXECUTE: a place to run code that avoids VirtualAlloc",
+   "match": {
+    "any": [
+     {
+      "note": "HEAP_CREATE_ENABLE_EXECUTE"
+     }
+    ]
+   },
+   "status": "vetted",
+   "contributed_by": "core",
+   "added": "2026-11",
+   "votes": {
+    "up": 0,
+    "down": 0
+   }
+  },
+  {
+   "id": "SIG-0007",
+   "name": "Writable-then-executable memory",
+   "attack": "T1027",
+   "tactic": "Defense Evasion",
+   "weight": 1,
+   "explanation": "memory first written, then switched to executable: unpack-then-run",
+   "match": {
+    "any": [
+     {
+      "note": "made executable after being writable"
+     }
+    ]
+   },
+   "status": "vetted",
+   "contributed_by": "core",
+   "added": "2026-11",
+   "votes": {
+    "up": 0,
+    "down": 0
+   }
+  },
+  {
+   "id": "SIG-0008",
+   "name": "User activity check",
+   "attack": "T1497.002",
+   "tactic": "Defense Evasion",
+   "weight": 1,
+   "explanation": "checks the mouse or last input time to tell a real user from a sandbox",
+   "match": {
+    "any": [
+     {
+      "api": "^(GetCursorPos|GetLastInputInfo)$"
+     }
+    ]
+   },
+   "status": "vetted",
+   "contributed_by": "core",
+   "added": "2026-11",
+   "votes": {
+    "up": 0,
+    "down": 0
+   }
+  },
+  {
+   "id": "COMM-0001",
+   "name": "GetTickCount sandbox sleep-skip check",
+   "attack": "T1497.003",
+   "tactic": "defense-evasion",
+   "weight": 2,
+   "status": "candidate",
+   "contributed_by": "community",
+   "added": "2026-12",
+   "votes": {
+    "up": 1,
+    "down": 0
+   },
+   "references": [
+    "https://attack.mitre.org/techniques/T1497/003/"
+   ],
+   "explanation": "two GetTickCount reads straddling a Sleep to detect sleep-acceleration (candidate rule)",
+   "match": {
+    "all": [
+     {
+      "api": "GetTickCount"
+     },
+     {
+      "api": "GetTickCount"
+     }
+    ]
+   }
+  }
+ ]
+}

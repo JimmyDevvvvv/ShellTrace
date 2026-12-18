@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shelltrace"
+version = "0.3.0"
+description = "A Windows shellcode emulator and triage tool (CPU + fake Windows, API/syscall modelling, path exploration, reporting)."
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [{name = "Mohamed Gamal"}]
+keywords = ["shellcode", "malware-analysis", "emulation", "triage", "dfir", "reverse-engineering"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Information Technology",
+  "Topic :: Security",
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+]
+dependencies = []   # the engine, server, CLIs and HTML reports are pure stdlib
+
+[project.optional-dependencies]
+full = ["unicorn>=2.0.1", "capstone>=5.0.1", "z3-solver>=4.12", "reportlab>=3.6", "olefile>=0.47"]
+crypto = ["cryptography>=41"]      # Ed25519-signed custody manifests (HMAC works without it)
+office = ["olefile>=0.47", "oletools>=0.60"]
+dev = ["pytest>=7", "keystone-engine>=0.9.2"]
+
+[project.urls]
+Homepage = "https://github.com/mohamedgamal/shelltrace"
+Issues = "https://github.com/mohamedgamal/shelltrace/issues"
+
+[project.scripts]
+shelltrace = "engine.run:main"
+shelltrace-serve = "engine.server:main"
+shelltrace-api = "engine.restapi:main"
+shelltrace-custody = "engine.custody:main"
+
+[tool.setuptools]
+packages = ["engine", "engine.analysis", "engine.winenv", "engine.win64", "engine.x86", "engine.legacy"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+"engine" = ["winenv/wine_exports.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]

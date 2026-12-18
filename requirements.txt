@@ -1,0 +1,16 @@
+# The engine, server, CLIs and HTML reports are pure Python 3.8+ (stdlib only).
+# Everything below is OPTIONAL; features that need a package skip or fall back
+# without it, and the test suite skips the matching tests.
+
+unicorn>=2.0.1        # cross-check backend (--backend verify, the default), loop folding,
+capstone>=5.0.1       #   x64/ARM64 execution, and the differential fuzzer
+z3-solver>=4.12       # concolic solving of hashed/arithmetic environment checks
+reportlab>=3.6        # PDF reports (--pdf); the HTML report has the same content
+olefile>=0.47         # Office/VBA extraction (a built-in CFB reader is used if absent)
+# oletools>=0.60      #   richer VBA extraction (optional; olefile alone is enough)
+
+# Build/CI only (not needed to run ShellTrace):
+#   nasm       rebuild samples/*.bin
+#   keystone-engine   assemble the ARM64 sample and the x64 test
+#   objdump    decoder ground-truth test      gcc   native-flag ground-truth test
+#   playwright the headless-Chromium UI test

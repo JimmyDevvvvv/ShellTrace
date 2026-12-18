@@ -1,0 +1,1353 @@
+{
+ "summary": {
+  "corpus_samples": 43,
+  "errors": 0,
+  "capability_recall_straight": 0.941,
+  "capability_recall_with_forcing": 0.941,
+  "capabilities_total": 119,
+  "capabilities_missed": 7,
+  "ran_to_a_malicious_effect": 37,
+  "flagged_malicious_at_risk_5": 23,
+  "per_arch_recall": {
+   "x86": 0.942,
+   "x64": 0.939
+  },
+  "benign_samples": 7,
+  "benign_false_positives": 0,
+  "false_positive_rate": 0.0
+ },
+ "risk_threshold": 5,
+ "malicious": [
+  {
+   "sample": "apc.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 apc",
+   "expected": [
+    "api_hashing",
+    "injection"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "injection",
+    "staging"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 4.0,
+   "grade": "high",
+   "stop": "fault",
+   "seconds": 9.4,
+   "techniques": [
+    "T1027.007",
+    "T1082",
+    "T1480",
+    "T1620"
+   ]
+  },
+  {
+   "sample": "createthread.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 createthread",
+   "expected": [
+    "api_hashing"
+   ],
+   "detected": [
+    "api_hashing"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 3.5,
+   "grade": "low",
+   "stop": "fault",
+   "seconds": 4.4,
+   "techniques": [
+    "T1027.007",
+    "T1562.001"
+   ]
+  },
+  {
+   "sample": "donut_x86_calc.bin",
+   "arch": "x86",
+   "note": "Donut loader (runs a .NET/PE in memory)",
+   "expected": [
+    "api_hashing",
+    "dll_load",
+    "process_exec"
+   ],
+   "detected": [
+    "api_hashing",
+    "dll_load"
+   ],
+   "after_forcing": [],
+   "missed": [
+    "process_exec"
+   ],
+   "score": 5.5,
+   "grade": "high",
+   "stop": "step limit",
+   "seconds": 176.3,
+   "techniques": [
+    "T1027",
+    "T1027.007",
+    "T1129",
+    "T1140"
+   ]
+  },
+  {
+   "sample": "ferrie_w32_calc.bin",
+   "arch": "x86",
+   "note": "SkyLined/Ferrie calc",
+   "expected": [
+    "api_hashing",
+    "process_exec"
+   ],
+   "detected": [
+    "api_hashing",
+    "process_exec",
+    "shell"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 3.5,
+   "grade": "high",
+   "stop": "fault",
+   "seconds": 0.8,
+   "techniques": [
+    "T1027.007",
+    "T1106"
+   ]
+  },
+  {
+   "sample": "ferrie_win_calc.bin",
+   "arch": "x86",
+   "note": "SkyLined/Ferrie calc",
+   "expected": [
+    "api_hashing",
+    "process_exec"
+   ],
+   "detected": [
+    "api_hashing",
+    "process_exec",
+    "shell"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 3.5,
+   "grade": "high",
+   "stop": "fault",
+   "seconds": 0.7,
+   "techniques": [
+    "T1027.007",
+    "T1106"
+   ]
+  },
+  {
+   "sample": "migrate.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 migrate",
+   "expected": [
+    "api_hashing",
+    "injection",
+    "network"
+   ],
+   "detected": [
+    "api_hashing",
+    "injection",
+    "network",
+    "staging"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 3.0,
+   "grade": "high",
+   "stop": "fault",
+   "seconds": 8.3,
+   "techniques": [
+    "T1027.007",
+    "T1620"
+   ]
+  },
+  {
+   "sample": "single_create_remote_process.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 single_create_remote_process",
+   "expected": [
+    "api_hashing",
+    "injection",
+    "process_exec"
+   ],
+   "detected": [
+    "api_hashing",
+    "injection",
+    "process_exec",
+    "shell"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 4.0,
+   "grade": "high",
+   "stop": "fault",
+   "seconds": 17.8,
+   "techniques": [
+    "T1027.007",
+    "T1106"
+   ]
+  },
+  {
+   "sample": "single_exec.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 single_exec",
+   "expected": [
+    "api_hashing",
+    "process_exec"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "process_exec",
+    "shell"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 4.5,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 11.0,
+   "techniques": [
+    "T1027.007",
+    "T1082",
+    "T1106",
+    "T1480"
+   ]
+  },
+  {
+   "sample": "single_loadlibrary.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 single_loadlibrary",
+   "expected": [
+    "api_hashing",
+    "dll_load"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "dll_load"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 4.0,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 9.6,
+   "techniques": [
+    "T1027.007",
+    "T1082",
+    "T1129",
+    "T1480"
+   ]
+  },
+  {
+   "sample": "single_service_stuff.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 single_service_stuff",
+   "expected": [
+    "api_hashing",
+    "service"
+   ],
+   "detected": [
+    "api_hashing",
+    "persistence",
+    "service"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 3.5,
+   "grade": "high",
+   "stop": "ExitProcess",
+   "seconds": 7.0,
+   "techniques": [
+    "T1027.007",
+    "T1543.003"
+   ]
+  },
+  {
+   "sample": "single_shell_bind_tcp.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 single_shell_bind_tcp",
+   "expected": [
+    "api_hashing",
+    "network",
+    "process_exec",
+    "shell"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "network",
+    "process_exec",
+    "shell"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 9.0,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 36.1,
+   "techniques": [
+    "T1027.007",
+    "T1059.003",
+    "T1082",
+    "T1106",
+    "T1480",
+    "T1571"
+   ]
+  },
+  {
+   "sample": "single_shell_hidden_bind_tcp.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 single_shell_hidden_bind_tcp",
+   "expected": [
+    "api_hashing",
+    "network"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "network",
+    "process_exec",
+    "shell"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 9.0,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 42.7,
+   "techniques": [
+    "T1027.007",
+    "T1059.003",
+    "T1082",
+    "T1106",
+    "T1480",
+    "T1571"
+   ]
+  },
+  {
+   "sample": "single_shell_reverse_tcp.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 single_shell_reverse_tcp",
+   "expected": [
+    "api_hashing",
+    "network",
+    "process_exec",
+    "shell"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "network",
+    "process_exec",
+    "shell"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 8.5,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 34.7,
+   "techniques": [
+    "T1027.007",
+    "T1059.003",
+    "T1082",
+    "T1095",
+    "T1106",
+    "T1480"
+   ]
+  },
+  {
+   "sample": "stage_shell.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 stage_shell",
+   "expected": [
+    "api_hashing",
+    "process_exec",
+    "shell"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "process_exec",
+    "shell"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 4.5,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 14.4,
+   "techniques": [
+    "T1027.007",
+    "T1082",
+    "T1106",
+    "T1480"
+   ]
+  },
+  {
+   "sample": "stage_upexec.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 stage_upexec",
+   "expected": [
+    "api_hashing",
+    "network",
+    "process_exec",
+    "staging"
+   ],
+   "detected": [
+    "api_hashing",
+    "staging"
+   ],
+   "after_forcing": [],
+   "missed": [
+    "network",
+    "process_exec"
+   ],
+   "score": 2.5,
+   "grade": "high",
+   "stop": "fault",
+   "seconds": 9.8,
+   "techniques": [
+    "T1027.007"
+   ]
+  },
+  {
+   "sample": "stager_bind_ipknock_tcp.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 stager_bind_ipknock_tcp",
+   "expected": [
+    "api_hashing",
+    "network",
+    "staging"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "injection",
+    "network",
+    "process_exec",
+    "shell",
+    "staging"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 10.0,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 58.9,
+   "techniques": [
+    "T1027",
+    "T1027.007",
+    "T1059.003",
+    "T1082",
+    "T1105",
+    "T1106",
+    "T1480",
+    "T1571",
+    "T1620"
+   ]
+  },
+  {
+   "sample": "stager_bind_tcp_nx.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 stager_bind_tcp_nx",
+   "expected": [
+    "api_hashing",
+    "network",
+    "staging"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "injection",
+    "network",
+    "process_exec",
+    "shell",
+    "staging"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 10.0,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 52.5,
+   "techniques": [
+    "T1027",
+    "T1027.007",
+    "T1059.003",
+    "T1082",
+    "T1105",
+    "T1106",
+    "T1480",
+    "T1571",
+    "T1620"
+   ]
+  },
+  {
+   "sample": "stager_bind_tcp_rc4.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 stager_bind_tcp_rc4",
+   "expected": [
+    "api_hashing",
+    "network",
+    "staging"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "injection",
+    "network",
+    "process_exec",
+    "shell",
+    "staging"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 10.0,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 52.2,
+   "techniques": [
+    "T1027",
+    "T1027.007",
+    "T1059.003",
+    "T1082",
+    "T1105",
+    "T1106",
+    "T1140",
+    "T1480",
+    "T1571",
+    "T1620"
+   ]
+  },
+  {
+   "sample": "stager_hidden_bind_tcp.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 stager_hidden_bind_tcp",
+   "expected": [
+    "api_hashing",
+    "network",
+    "staging"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "injection",
+    "network",
+    "process_exec",
+    "shell",
+    "staging"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 10.0,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 59.9,
+   "techniques": [
+    "T1027",
+    "T1027.007",
+    "T1059.003",
+    "T1082",
+    "T1105",
+    "T1106",
+    "T1480",
+    "T1571",
+    "T1620"
+   ]
+  },
+  {
+   "sample": "stager_reverse_http.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 stager_reverse_http",
+   "expected": [
+    "api_hashing",
+    "network",
+    "staging"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "injection",
+    "network",
+    "process_exec",
+    "shell",
+    "staging"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 10.0,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 57.7,
+   "techniques": [
+    "T1027",
+    "T1027.007",
+    "T1071.001",
+    "T1082",
+    "T1105",
+    "T1106",
+    "T1480",
+    "T1620"
+   ]
+  },
+  {
+   "sample": "stager_reverse_http_proxy_pstore.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 stager_reverse_http_proxy_pstore",
+   "expected": [
+    "api_hashing",
+    "network",
+    "staging"
+   ],
+   "detected": [
+    "api_hashing",
+    "dll_load"
+   ],
+   "after_forcing": [],
+   "missed": [
+    "network",
+    "staging"
+   ],
+   "score": 3.0,
+   "grade": "high",
+   "stop": "fault",
+   "seconds": 22.2,
+   "techniques": [
+    "T1027.007",
+    "T1129"
+   ]
+  },
+  {
+   "sample": "stager_reverse_https.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 stager_reverse_https",
+   "expected": [
+    "api_hashing",
+    "network",
+    "staging"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "injection",
+    "network",
+    "process_exec",
+    "shell",
+    "staging"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 10.0,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 60.5,
+   "techniques": [
+    "T1027",
+    "T1027.007",
+    "T1071.001",
+    "T1082",
+    "T1105",
+    "T1106",
+    "T1480",
+    "T1620"
+   ]
+  },
+  {
+   "sample": "stager_reverse_https_proxy.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 stager_reverse_https_proxy",
+   "expected": [
+    "api_hashing",
+    "network",
+    "staging"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "injection",
+    "network",
+    "process_exec",
+    "shell",
+    "staging"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 10.0,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 70.8,
+   "techniques": [
+    "T1027",
+    "T1027.007",
+    "T1071.001",
+    "T1082",
+    "T1105",
+    "T1106",
+    "T1480",
+    "T1620"
+   ]
+  },
+  {
+   "sample": "stager_reverse_ipv6_tcp_nx.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 stager_reverse_ipv6_tcp_nx",
+   "expected": [
+    "api_hashing",
+    "network",
+    "staging"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "injection",
+    "network",
+    "process_exec",
+    "shell",
+    "staging"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 10.0,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 39.6,
+   "techniques": [
+    "T1027",
+    "T1027.007",
+    "T1059.003",
+    "T1082",
+    "T1095",
+    "T1105",
+    "T1106",
+    "T1480",
+    "T1620"
+   ]
+  },
+  {
+   "sample": "stager_reverse_tcp_dns.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 stager_reverse_tcp_dns",
+   "expected": [
+    "api_hashing",
+    "network",
+    "staging"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "injection",
+    "network",
+    "process_exec",
+    "shell",
+    "staging"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 10.0,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 45.0,
+   "techniques": [
+    "T1027",
+    "T1027.007",
+    "T1059.003",
+    "T1082",
+    "T1095",
+    "T1105",
+    "T1106",
+    "T1480",
+    "T1620"
+   ]
+  },
+  {
+   "sample": "stager_reverse_tcp_dns_connect_only.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 stager_reverse_tcp_dns_connect_only",
+   "expected": [
+    "api_hashing",
+    "network"
+   ],
+   "detected": [
+    "api_hashing",
+    "network"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 3.0,
+   "grade": "high",
+   "stop": "fault",
+   "seconds": 13.2,
+   "techniques": [
+    "T1027.007",
+    "T1095"
+   ]
+  },
+  {
+   "sample": "stager_reverse_tcp_nx.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 stager_reverse_tcp_nx",
+   "expected": [
+    "api_hashing",
+    "network",
+    "staging"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "injection",
+    "network",
+    "process_exec",
+    "shell",
+    "staging"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 10.0,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 41.4,
+   "techniques": [
+    "T1027",
+    "T1027.007",
+    "T1059.003",
+    "T1082",
+    "T1095",
+    "T1105",
+    "T1106",
+    "T1480",
+    "T1620"
+   ]
+  },
+  {
+   "sample": "stager_reverse_tcp_nx_allports.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 stager_reverse_tcp_nx_allports",
+   "expected": [
+    "api_hashing",
+    "network",
+    "staging"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "injection",
+    "network",
+    "process_exec",
+    "shell",
+    "staging"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 10.0,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 41.0,
+   "techniques": [
+    "T1027",
+    "T1027.007",
+    "T1059.003",
+    "T1082",
+    "T1095",
+    "T1105",
+    "T1106",
+    "T1480",
+    "T1620"
+   ]
+  },
+  {
+   "sample": "stager_reverse_tcp_rc4.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 stager_reverse_tcp_rc4",
+   "expected": [
+    "api_hashing",
+    "network",
+    "staging"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "injection",
+    "network",
+    "process_exec",
+    "shell",
+    "staging"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 10.0,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 42.4,
+   "techniques": [
+    "T1027",
+    "T1027.007",
+    "T1059.003",
+    "T1082",
+    "T1095",
+    "T1105",
+    "T1106",
+    "T1140",
+    "T1480",
+    "T1620"
+   ]
+  },
+  {
+   "sample": "stager_reverse_tcp_rc4_dns.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 stager_reverse_tcp_rc4_dns",
+   "expected": [
+    "api_hashing",
+    "network",
+    "staging"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "injection",
+    "network",
+    "process_exec",
+    "shell",
+    "staging"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 10.0,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 46.6,
+   "techniques": [
+    "T1027",
+    "T1027.007",
+    "T1059.003",
+    "T1082",
+    "T1095",
+    "T1105",
+    "T1106",
+    "T1140",
+    "T1480",
+    "T1620"
+   ]
+  },
+  {
+   "sample": "stager_reverse_winhttp.bin",
+   "arch": "x86",
+   "note": "Metasploit x86 stager_reverse_winhttp",
+   "expected": [
+    "api_hashing",
+    "network",
+    "staging"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "injection",
+    "network",
+    "process_exec",
+    "shell",
+    "staging"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 10.0,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 53.1,
+   "techniques": [
+    "T1027",
+    "T1027.007",
+    "T1071.001",
+    "T1082",
+    "T1105",
+    "T1106",
+    "T1480",
+    "T1620"
+   ]
+  },
+  {
+   "sample": "x64_apc.bin",
+   "arch": "x64",
+   "note": "Metasploit x64 apc",
+   "expected": [
+    "api_hashing",
+    "injection"
+   ],
+   "detected": [
+    "api_hashing"
+   ],
+   "after_forcing": [],
+   "missed": [
+    "injection"
+   ],
+   "score": 1.5,
+   "grade": "high",
+   "stop": "fault",
+   "seconds": 5.2,
+   "techniques": [
+    "T1027.007"
+   ]
+  },
+  {
+   "sample": "x64_ferrie_calc.bin",
+   "arch": "x64",
+   "note": "SkyLined/Ferrie calc x64",
+   "expected": [
+    "api_hashing",
+    "process_exec"
+   ],
+   "detected": [
+    "api_hashing",
+    "process_exec",
+    "shell"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 3.5,
+   "grade": "high",
+   "stop": "fault",
+   "seconds": 0.7,
+   "techniques": [
+    "T1027.007",
+    "T1106"
+   ]
+  },
+  {
+   "sample": "x64_migrate.bin",
+   "arch": "x64",
+   "note": "Metasploit x64 migrate",
+   "expected": [
+    "api_hashing",
+    "injection",
+    "network"
+   ],
+   "detected": [
+    "api_hashing",
+    "network"
+   ],
+   "after_forcing": [],
+   "missed": [
+    "injection"
+   ],
+   "score": 1.5,
+   "grade": "high",
+   "stop": "fault",
+   "seconds": 12.7,
+   "techniques": [
+    "T1027.007"
+   ]
+  },
+  {
+   "sample": "x64_remotethread.bin",
+   "arch": "x64",
+   "note": "Metasploit x64 remotethread",
+   "expected": [
+    "api_hashing",
+    "injection"
+   ],
+   "detected": [
+    "api_hashing",
+    "injection"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 1.5,
+   "grade": "high",
+   "stop": "thread returned to loader (exit code 0x1)",
+   "seconds": 4.9,
+   "techniques": [
+    "T1027.007"
+   ]
+  },
+  {
+   "sample": "x64_single_exec.bin",
+   "arch": "x64",
+   "note": "Metasploit x64 single_exec",
+   "expected": [
+    "api_hashing",
+    "process_exec"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "process_exec",
+    "shell"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 4.5,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 33.4,
+   "techniques": [
+    "T1027.007",
+    "T1082",
+    "T1106",
+    "T1480"
+   ]
+  },
+  {
+   "sample": "x64_single_loadlibrary.bin",
+   "arch": "x64",
+   "note": "Metasploit x64 single_loadlibrary",
+   "expected": [
+    "api_hashing",
+    "dll_load"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "dll_load"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 4.0,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 30.3,
+   "techniques": [
+    "T1027.007",
+    "T1082",
+    "T1129",
+    "T1480"
+   ]
+  },
+  {
+   "sample": "x64_single_shell_bind_tcp.bin",
+   "arch": "x64",
+   "note": "Metasploit x64 single_shell_bind_tcp",
+   "expected": [
+    "api_hashing",
+    "network",
+    "process_exec",
+    "shell"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "network",
+    "process_exec",
+    "shell"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 6.5,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 83.5,
+   "techniques": [
+    "T1027.007",
+    "T1082",
+    "T1106",
+    "T1480",
+    "T1571"
+   ]
+  },
+  {
+   "sample": "x64_single_shell_reverse_tcp.bin",
+   "arch": "x64",
+   "note": "Metasploit x64 single_shell_reverse_tcp",
+   "expected": [
+    "api_hashing",
+    "network",
+    "process_exec",
+    "shell"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "network",
+    "process_exec",
+    "shell"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 6.0,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 64.4,
+   "techniques": [
+    "T1027.007",
+    "T1082",
+    "T1095",
+    "T1106",
+    "T1480"
+   ]
+  },
+  {
+   "sample": "x64_stage_shell.bin",
+   "arch": "x64",
+   "note": "Metasploit x64 stage_shell",
+   "expected": [
+    "api_hashing",
+    "process_exec",
+    "shell"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "process_exec",
+    "shell"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 4.5,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 40.2,
+   "techniques": [
+    "T1027.007",
+    "T1082",
+    "T1106",
+    "T1480"
+   ]
+  },
+  {
+   "sample": "x64_stager_bind_tcp_nx.bin",
+   "arch": "x64",
+   "note": "Metasploit x64 stager_bind_tcp_nx",
+   "expected": [
+    "api_hashing",
+    "network",
+    "staging"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "network",
+    "process_exec",
+    "shell",
+    "staging"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 6.5,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 113.4,
+   "techniques": [
+    "T1027.007",
+    "T1082",
+    "T1106",
+    "T1480",
+    "T1571"
+   ]
+  },
+  {
+   "sample": "x64_stager_reverse_https.bin",
+   "arch": "x64",
+   "note": "Metasploit x64 stager_reverse_https",
+   "expected": [
+    "api_hashing",
+    "network",
+    "staging"
+   ],
+   "detected": [
+    "api_hashing",
+    "network",
+    "staging"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 5.0,
+   "grade": "high",
+   "stop": "fault",
+   "seconds": 90.9,
+   "techniques": [
+    "T1027.007",
+    "T1071.001",
+    "T1105"
+   ]
+  },
+  {
+   "sample": "x64_stager_reverse_tcp_nx.bin",
+   "arch": "x64",
+   "note": "Metasploit x64 stager_reverse_tcp_nx",
+   "expected": [
+    "api_hashing",
+    "network",
+    "staging"
+   ],
+   "detected": [
+    "api_hashing",
+    "discovery",
+    "network",
+    "process_exec",
+    "shell",
+    "staging"
+   ],
+   "after_forcing": [],
+   "missed": [],
+   "score": 6.0,
+   "grade": "high",
+   "stop": "ExitThread (code 0)",
+   "seconds": 95.2,
+   "techniques": [
+    "T1027.007",
+    "T1082",
+    "T1095",
+    "T1106",
+    "T1480"
+   ]
+  }
+ ],
+ "benign": [
+  {
+   "sample": "base64.bin",
+   "score": 0,
+   "flagged": false,
+   "findings": [],
+   "stop": "thread returned to loader (exit code 0x0)"
+  },
+  {
+   "sample": "crc32.bin",
+   "score": 0,
+   "flagged": false,
+   "findings": [],
+   "stop": "thread returned to loader (exit code 0x0)"
+  },
+  {
+   "sample": "math.bin",
+   "score": 0,
+   "flagged": false,
+   "findings": [],
+   "stop": "thread returned to loader (exit code 0xC68DB455)"
+  },
+  {
+   "sample": "memcpy.bin",
+   "score": 0,
+   "flagged": false,
+   "findings": [],
+   "stop": "thread returned to loader (exit code 0x600000)"
+  },
+  {
+   "sample": "random_bytes.bin",
+   "score": 0,
+   "flagged": false,
+   "findings": [],
+   "stop": "fault"
+  },
+  {
+   "sample": "sort.bin",
+   "score": 0,
+   "flagged": false,
+   "findings": [],
+   "stop": "thread returned to loader (exit code 0x0)"
+  },
+  {
+   "sample": "strlen.bin",
+   "score": 0,
+   "flagged": false,
+   "findings": [],
+   "stop": "thread returned to loader (exit code 0x0)"
+  }
+ ]
+}
